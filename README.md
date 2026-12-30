@@ -8,7 +8,8 @@ A full-stack bakery storefront and interactive chocolate scroll story built with
 
 - **Frontend (Vercel):** https://sweetcrumbs-sage.vercel.app
 - **Backend API (Railway):** https://sweet-crumbs-production-e4d9971c.up.railway.app
-- **Health Check (proxied):** https://sweetcrumbs-sage.vercel.app/api/health
+- **Products API (proxied):** https://sweetcrumbs-sage.vercel.app/api/products
+- **Health Check (proxied):** https://sweetcrumbs-sage.vercel.app/api/health *(requires this repo deployed on Railway)*
 
 ## Quick Start
 
@@ -173,7 +174,7 @@ Because SQLite requires a persistent disk, the app is split across two hosts whi
      - `SESSION_SECRET=<strong random string>`
      - `DB_PATH=/data/shop.db`
      - `TRUST_PROXY=2` (for requests arriving through Vercel → Railway)
-   - Generate a public domain on Railway (e.g. `https://your-app.up.railway.app`).
+   - Public domain on Railway: `https://sweet-crumbs-production-e4d9971c.up.railway.app` (target port `8080` if Railway injects `PORT=8080`, or `3000` if `PORT` is unset).
 
 2. **Frontend on Vercel (static `public/`):**
    - `vercel.json` is already configured to proxy `/api/*`, `/admin.html`, and `/js/admin.js` to `https://sweet-crumbs-production-e4d9971c.up.railway.app` (keeping cookies first-party with zero build step).
