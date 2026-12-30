@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2E8DA">
+  <title>Create Account | Sweet Crumbs</title>
+  <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('theme'))||'light'}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <header id="nav"></header>
+  <main>
+    <div class="auth-shell">
+      <span class="eyebrow">JOIN THE HOUSE</span>
+      <h1>CREATE ACCOUNT</h1>
+      <p class="page-sub">Save your delivery address and reorder your favourite bakes in one tap.</p>
+      <p id="message" role="alert" aria-live="polite"></p>
+      <form id="auth" data-action="signup" class="card">
+        <label>Name<input name="name" autocomplete="name" placeholder="Your full name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password (8+ characters)<input name="password" type="password" autocomplete="new-password" placeholder="Create a password" required minlength="8"></label>
+        <button type="submit">Create account</button>
+        <p class="muted auth-alt">Already have an account? <a id="alt-auth-link" href="login.html">Log in</a></p>
+      </form>
+    </div>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

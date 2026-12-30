@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2E8DA">
+  <meta name="description" content="Small-batch cakes, pastries, cookies and chocolate crafted daily at Sweet Crumbs.">
+  <title>Shop | Sweet Crumbs</title>
+  <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('theme'))||'light'}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+  <header id="nav"></header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SMALL-BATCH CHOCOLATIER &amp; BAKERY</span>
+        <h1>CRAFTED TO<br>BE <em>BROKEN.</em></h1>
+        <p>Hand-finished truffle cakes, flaky croissants, and rich pastries baked fresh every morning. Pure cocoa. Real ingredients.</p>
+        <div class="hero-cta-group">
+          <a class="hero-cta" href="#our-menu">Explore the menu <span>→</span></a>
+          <a class="hero-story-link" href="index.html">Watch the chocolate story</a>
+        </div>
+        <div class="hero-note"><span>★★★★★</span> Baked fresh daily in small batches.</div>
+      </div>
+      <div class="hero-art" aria-label="Freshly frosted chocolate drip cake">
+        <div class="sun-disc"></div>
+        <div class="hero-cake-frame">
+          <img class="hero-cake-img" src="/assets/hero-cake.jpg" alt="Rich chocolate drip cake topped with piped ganache swirls">
+        </div>
+        <span class="hero-sticker">MADE<br>FRESH<br>DAILY</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Bakery promises">
+      <span>PURE COCOA &amp; REAL BUTTER</span>
+      <span>BAKED FRESH EVERY MORNING</span>
+      <span>CASH ON DELIVERY AVAILABLE</span>
+    </section>
+
+    <section id="our-menu" class="menu-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE COLLECTION</span>
+          <h2>Our sweet selection</h2>
+          <p>Choose your indulgence — crafted to be shared, savoured, or cracked open.</p>
+        </div>
+        <span class="menu-count" id="menu-count">Fresh from our kitchen</span>
+      </div>
+      <p id="message" role="alert" aria-live="polite"></p>
+      <div class="menu-tools">
+        <label class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <line x1="15.5" y1="15.5" x2="21" y2="21"/>
+          </svg>
+          <input id="search" type="search" placeholder="Search cakes, cookies, pastries..." aria-label="Search menu">
+        </label>
+        <label class="sort-box">
+          <span>Sort</span>
+          <select id="sort" aria-label="Sort products">
+            <option value="popular">Recommended</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="category-tabs" id="categories" aria-label="Filter by category"></div>
+      <div id="menu" class="grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <h3>No treats found</h3>
+        <p>Try a different search or category filter.</p>
+      </div>
+    </section>
+
+    <section class="sweet-promise">
+      <div>
+        <span class="eyebrow">RED AT HEART</span>
+        <h2>Rich flavours.<br>Nothing ordinary.</h2>
+        <p>Every cake, croissant, and truffle is finished by hand with real couverture chocolate, ripe fruit, and quiet patience — from our oven straight to your table.</p>
+      </div>
+      <a class="btn-outline-light" href="index.html">Experience the story</a>
+    </section>
+
+    <footer class="site-footer">
+      <a class="sc-logo-footer" href="index.html">
+        <span class="sc-logo-main">SWEET CRUMBS</span>
+        <span class="sc-logo-sub">CAKES &amp; CHOCOLATE</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Story</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Bag</a>
+        <a href="orders.html">Orders</a>
+        <a href="profile.html">Account</a>
+      </div>
+      <small>© 2026 Sweet Crumbs. Handcrafted fresh daily.</small>
+    </footer>
+  </main>
+  <script src="/assets/vendor/lenis.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/flyToCart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

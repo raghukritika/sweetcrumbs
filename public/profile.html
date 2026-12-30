@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2E8DA">
+  <title>Account | Sweet Crumbs</title>
+  <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('theme'))||'light'}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main>
+    <div class="page-head">
+      <span class="eyebrow">MEMBER DETAILS</span>
+      <h1>YOUR ACCOUNT</h1>
+      <p class="page-sub">Keep your profile and default delivery address ready for effortless checkout.</p>
+    </div>
+    <p id="message" role="alert" aria-live="polite"></p>
+    <div class="profile-grid">
+      <section class="card">
+        <h2>Account details</h2>
+        <form id="profile">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Default delivery address<textarea name="address" placeholder="Used to pre-fill checkout"></textarea></label>
+          <button type="submit">Save changes</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Change password</h2>
+        <form id="password-form">
+          <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>New password (8+ characters)<input name="newPassword" type="password" autocomplete="new-password" required minlength="8"></label>
+          <button type="submit" class="btn-secondary">Update password</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

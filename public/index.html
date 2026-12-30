@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2E8DA">
+  <meta name="description" content="Sweet Crumbs — Small-batch chocolate truffle, cakes &amp; pastries. Experience our interactive chocolate story.">
+  <title>Sweet Crumbs | Cakes, Pastries &amp; Chocolate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+  <!-- Scroll length spacer for Lenis -->
+  <div id="spacer" aria-hidden="true"></div>
+
+  <!-- Layer 0: Radial gradient backgrounds -->
+  <div id="bgs" aria-hidden="true">
+    <div id="bg1" class="bg-panel bg1"></div>
+    <div id="bg2" class="bg-panel bg2"></div>
+    <div id="bg3" class="bg-panel bg3"></div>
+    <div id="bg4" class="bg-panel bg4"></div>
+  </div>
+
+  <!-- Layer 1: Soft floor shadow -->
+  <div id="shadow" aria-hidden="true"></div>
+
+  <!-- Layer 2: WebGL2 live chroma-keyed chocolate bar canvas -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Layer 3: Five-section editorial copy panels -->
+  <div id="texts">
+    <!-- Section 1: Cream -->
+    <section id="t1" class="text-panel t-ink">
+      <h1 class="story-h1 reveal">BREAK<br>THE<br>ORDINARY</h1>
+      <div class="story-copy reveal">
+        <p>A hollow chocolate shell,<br>crafted to be broken.<br>Pure cocoa. Freshly baked daily.</p>
+        <a class="story-btn" href="shop.html"><span>SHOP NOW</span></a>
+      </div>
+      <div class="dash reveal" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      <button class="chev reveal" type="button" aria-label="Next section">
+        <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 15L2 32"/></svg>
+      </button>
+      <a class="chat chat-dark reveal" href="shop.html#search" aria-label="Browse menu">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"/>
+          <circle cx="8" cy="11" r="1.2" fill="#F2E8DA"/>
+          <circle cx="12" cy="11" r="1.2" fill="#F2E8DA"/>
+          <circle cx="16" cy="11" r="1.2" fill="#F2E8DA"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Section 2: Crimson -->
+    <section id="t2" class="text-panel t-light" style="--hov:#8E2A2C">
+      <h1 class="story-h1">RED AT<br>HEART</h1>
+      <div class="story-copy">
+        <p>Rich cherry ganache &amp; velvety<br>layers like our Red Velvet Cake.<br>Bold flavour. Real ingredients.</p>
+        <a class="story-btn" href="shop.html?category=Cakes"><span>EXPLORE CAKES</span></a>
+      </div>
+      <div class="dash" aria-hidden="true"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+      <button class="chev" type="button" aria-label="Next section">
+        <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 15L2 32"/></svg>
+      </button>
+      <a class="chat chat-light" href="shop.html?category=Cakes" aria-label="Explore cakes">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"/></svg>
+      </a>
+    </section>
+
+    <!-- Section 3: Soft Cream -->
+    <section id="t3" class="text-panel t-ink" style="--hov:#F8F1E7">
+      <h1 class="story-h1">CURLS<br>WITHIN</h1>
+      <div class="story-copy">
+        <p>Every layer crowned with curls<br>of dark chocolate &amp; flaky pastry.<br>Texture meets temptation.</p>
+        <a class="story-btn story-btn-filled" href="shop.html?category=Pastries"><span>SHOP PASTRIES</span></a>
+      </div>
+      <div class="dash" aria-hidden="true"><span></span><span></span><span class="on"></span><span></span><span></span></div>
+      <button class="chev" type="button" aria-label="Next section">
+        <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 15L2 32"/></svg>
+      </button>
+      <a class="chat chat-red" href="shop.html?category=Pastries" aria-label="Explore pastries">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"/></svg>
+      </a>
+    </section>
+
+    <!-- Sections 4 & 5: Dark -->
+    <section id="t4" class="text-panel t-light" style="--hov:#1A0807">
+      <div id="g4" class="story-group">
+        <h1 class="story-h1">SEALED IN<br>CHOCOLATE</h1>
+        <div class="story-copy">
+          <p>Glazed, frosted and sealed<br>fresh from our oven every day.<br>Nothing escapes until you break it.</p>
+          <a class="story-btn" href="shop.html"><span>BROWSE MENU</span></a>
+        </div>
+        <div class="dash" aria-hidden="true"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+      </div>
+
+      <div id="g5" class="story-group">
+        <h1 id="h5a" class="story-h1">MADE TO<br>CRACK</h1>
+        <h1 id="h5b" class="story-h1">CHERRY<br>INSIDE</h1>
+        <div class="story-copy">
+          <p>Signature chocolate truffle,<br>cherry ganache &amp; crisp layers.<br>A little indulgence goes a long way.</p>
+          <button id="add-signature-btn" class="story-btn" type="button"><span>ADD TRUFFLE CAKE</span></button>
+        </div>
+        <div class="dash" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="on"></span></div>
+      </div>
+
+      <button class="chev" type="button" aria-label="Next section">
+        <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 15L2 32"/></svg>
+      </button>
+      <a class="chat chat-light" href="cart.html" aria-label="View cart">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"/></svg>
+      </a>
+    </section>
+  </div>
+
+  <!-- Layer 5: Pinned solid navigation bar -->
+  <nav id="story-nav" aria-label="Primary">
+    <button id="burger" class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-links nav-links-left">
+      <a href="shop.html">Shop</a>
+      <a href="shop.html?category=Cakes">Cakes</a>
+      <a href="shop.html?category=Pastries">Pastries</a>
+      <a href="index.html">Story</a>
+    </div>
+
+    <a class="nav-logo" href="index.html">
+      <span class="nav-logo-main">SWEET CRUMBS</span>
+      <span class="nav-logo-sub">CAKES &amp; CHOCOLATE</span>
+    </a>
+
+    <div class="nav-links nav-links-right">
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Account</a>
+      <a href="login.html">Log in</a>
+    </div>
+
+    <div class="nav-icons">
+      <a class="nav-icon-btn" href="shop.html#search" aria-label="Search menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <line x1="15.5" y1="15.5" x2="21" y2="21"/>
+        </svg>
+      </a>
+      <a class="nav-icon-btn" href="cart.html" data-cart-target aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M5 8h14l-1 13H6z"/>
+          <path d="M9 8V6a3 3 0 016 0v2"/>
+        </svg>
+        <span class="story-bag-badge is-zero" id="story-bag-count">0</span>
+      </a>
+    </div>
+
+    <span class="nav-rule nav-rule-left" aria-hidden="true"></span>
+    <span class="nav-rule nav-rule-right" aria-hidden="true"></span>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-drawer">
+    <a href="shop.html">Shop All Treats</a>
+    <a href="shop.html?category=Cakes">Cakes</a>
+    <a href="shop.html?category=Pastries">Pastries</a>
+    <a href="orders.html">Orders</a>
+    <a href="profile.html">Account</a>
+    <a href="cart.html">Your Bag</a>
+    <a href="login.html">Log in</a>
+  </div>
+
+  <div id="story-toast" class="story-toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/vendor/lenis.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/flyToCart.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>

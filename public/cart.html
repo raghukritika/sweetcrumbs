@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2E8DA">
+  <title>Your Bag | Sweet Crumbs</title>
+  <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('theme'))||'light'}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cart-page">
+  <div class="glass-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+  <header id="nav"></header>
+  <main class="cart-main">
+    <div class="cart-header">
+      <div>
+        <a class="back-link" href="shop.html">← Continue shopping</a>
+        <div class="cart-title-row">
+          <h1>YOUR BAG</h1>
+          <span class="count-pill" id="cart-count-pill">0 items</span>
+        </div>
+      </div>
+      <button type="button" class="btn-ghost" id="clear-cart-top" hidden>Clear bag</button>
+    </div>
+
+    <p id="message" role="alert" aria-live="polite"></p>
+
+    <div id="cart-layout" class="cart-layout" hidden>
+      <section class="cart-items-col" aria-label="Items in your cart">
+        <div id="cart" class="cart-list"></div>
+      </section>
+
+      <aside class="glass-panel summary-panel" aria-label="Order summary and checkout">
+        <span class="eyebrow">ORDER SUMMARY</span>
+        <h2>Fresh from the oven</h2>
+
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="summary-subtotal">₹0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span class="free-pill">Complimentary</span>
+          </div>
+          <div class="summary-row">
+            <span>Packaging &amp; taxes</span>
+            <span class="muted">Included</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <strong id="summary-total">₹0.00</strong>
+          </div>
+        </div>
+
+        <form id="checkout" class="checkout-form">
+          <label>
+            Delivery address
+            <textarea name="address" required minlength="10" placeholder="House / flat no., street, landmark, city, PIN code"></textarea>
+            <small class="field-hint" id="address-hint">Minimum 10 characters for smooth delivery.</small>
+          </label>
+
+          <div class="cod-chip">
+            <span class="cod-icon" aria-hidden="true">₹</span>
+            <div>
+              <strong>Cash on delivery</strong>
+              <small>Pay comfortably at your doorstep</small>
+            </div>
+          </div>
+
+          <button type="submit" id="place-order-btn" class="checkout-cta">Place order →</button>
+        </form>
+
+        <p class="summary-trust">Baked fresh today · Hand-packed · Zero hidden fees</p>
+      </aside>
+    </div>
+
+    <section id="cart-empty" class="glass-panel cart-empty" hidden>
+      <span class="eyebrow">NOTHING YET</span>
+      <h2>Your bag is empty</h2>
+      <p class="muted">Fill it with warm croissants, fudgy brownies, or our signature chocolate truffle cake.</p>
+      <a class="hero-cta" href="shop.html#our-menu">Explore the menu <span>→</span></a>
+    </section>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
