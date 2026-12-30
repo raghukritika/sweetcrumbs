@@ -7,15 +7,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://REPLACE_WITH_YOUR_RAILWAY_DOMAIN.up.railway.app/api/:path*"
+      "destination": "https://sweet-crumbs-production-e4d9971c.up.railway.app/api/:path*"
     },
     {
       "source": "/admin.html",
-      "destination": "https://REPLACE_WITH_YOUR_RAILWAY_DOMAIN.up.railway.app/admin.html"
+      "destination": "https://sweet-crumbs-production-e4d9971c.up.railway.app/admin.html"
     },
     {
       "source": "/js/admin.js",
-      "destination": "https://REPLACE_WITH_YOUR_RAILWAY_DOMAIN.up.railway.app/js/admin.js"
+      "destination": "https://sweet-crumbs-production-e4d9971c.up.railway.app/js/admin.js"
     }
   ],
   "headers": [
