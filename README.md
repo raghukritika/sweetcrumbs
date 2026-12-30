@@ -4,6 +4,12 @@ A full-stack bakery storefront and interactive chocolate scroll story built with
 
 > **Note on the stack:** Unlike a MERN app (MongoDB, Express, React, Node.js), this project uses **SQLite** instead of MongoDB and **vanilla HTML/CSS/JavaScript** instead of React. Everything runs with zero build step and only five npm dependencies.
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://sweetcrumbs-sage.vercel.app
+- **Backend API (Railway):** https://sweet-crumbs-production-e4d9971c.up.railway.app
+- **Health Check (proxied):** https://sweetcrumbs-sage.vercel.app/api/health
+
 ## Quick Start
 
 1. Install **Node.js 24 or newer**.
@@ -69,13 +75,16 @@ sweet-crumbs/
 │   ├── schema.sql          # Relational schema definition
 │   └── sessionStore.js     # Persistent express-session store backed by SQLite
 ├── middleware/
+│   ├── requireAdmin.js     # Enforces admin role on management API routes (403 otherwise)
 │   └── requireLogin.js     # Protects authenticated routes (401 when logged out)
+├── private/
+│   ├── admin.html          # Admin console HTML (served only via authenticated Express route)
+│   └── admin.js            # Admin console logic (served only via authenticated Express route)
 ├── public/
 │   ├── assets/
 │   │   ├── story/          # Local MP4 clip and WebP load still for the scroll story
 │   │   ├── vendor/         # Local Lenis 1.1.13 and mp4box 0.5.2 scripts
-│   │   ├── *.jpg           # 16 product photos + hero cake photo
-│   │   └── PROJECT_SYNOPSIS.md
+│   │   └── *.jpg           # 16 product photos + hero cake photo
 │   ├── css/
 │   │   ├── story.css       # Styles for the five-section scroll story
 │   │   └── style.css       # Shared editorial theme across shop, cart, and account pages
@@ -98,20 +107,26 @@ sweet-crumbs/
 │   ├── shop.html           # Product catalog page
 │   └── signup.html
 ├── routes/
+│   ├── admin.js            # Admin order and product management endpoints
 │   ├── auth.js             # Signup, login, logout, and current-session endpoints
 │   ├── orders.js           # Order listing, transactional creation, and cancellation
 │   ├── products.js         # Public available-products endpoint
 │   └── profile.js          # Profile read/update and password change endpoints
 ├── test/
 │   └── api.test.js         # Automated API & asset verification suite (node:test)
+├── .dockerignore
+├── Dockerfile              # Node 24 container image for Railway backend
 ├── package.json
-└── server.js               # Express entry point, Helmet CSP, rate limiting, shutdown
+├── railway.json            # Railway Dockerfile build + /api/health check config
+├── server.js               # Express entry point, Helmet CSP, rate limiting, shutdown
+└── vercel.json             # Vercel static frontend + rewrites to Railway backend
 ```
 
 ## Public & Member API Overview
 
 | Method & Path | Access | Description |
 |---|---|---|
+| `GET /api/health` | Public | Health check verifying SQLite connectivity (`{ ok: true }`) |
 | `GET /api/products` | Public | Returns available menu items with metadata and local image paths |
 | `POST /api/auth/signup` | Public (rate limited) | Creates a customer account and starts a session |
 | `POST /api/auth/login` | Public (rate limited) | Authenticates user credentials and regenerates session |
@@ -161,8 +176,8 @@ Because SQLite requires a persistent disk, the app is split across two hosts whi
    - Generate a public domain on Railway (e.g. `https://your-app.up.railway.app`).
 
 2. **Frontend on Vercel (static `public/`):**
-   - Replace `REPLACE_WITH_YOUR_RAILWAY_DOMAIN.up.railway.app` in `vercel.json` with your Railway public domain and push to GitHub.
-   - Import the repo in Vercel and deploy (`vercel.json` serves `public/` with zero build step and proxies `/api/*`, `/admin.html`, and `/js/admin.js` to Railway).
+   - `vercel.json` is already configured to proxy `/api/*`, `/admin.html`, and `/js/admin.js` to `https://sweet-crumbs-production-e4d9971c.up.railway.app` (keeping cookies first-party with zero build step).
+   - Import the repo in Vercel and deploy (auto-deploys on push to `main`).
    - Admin UI files live in `private/` (outside `public/`) so Vercel can never expose them statically and Railway enforces admin role checks before serving them.
 
 ### Single-host alternative (Railway only)
