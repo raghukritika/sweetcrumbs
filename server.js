@@ -21,7 +21,11 @@ if (!process.env.SESSION_SECRET && process.env.NODE_ENV !== 'test') {
 const app = express();
 const sessionStore = new SQLiteSessionStore(db);
 
-if (isProd) {
+const trustProxyEnv = process.env.TRUST_PROXY;
+if (trustProxyEnv !== undefined && trustProxyEnv !== '') {
+  const parsed = Number(trustProxyEnv);
+  app.set('trust proxy', Number.isInteger(parsed) && parsed >= 0 ? parsed : trustProxyEnv);
+} else if (isProd) {
   app.set('trust proxy', 1);
 }
 
@@ -61,9 +65,10 @@ app.use(session({
   }
 }));
 
+const rawAuthMax = Number(process.env.AUTH_RATE_LIMIT_MAX);
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: Number(process.env.AUTH_RATE_LIMIT_MAX) || 25,
+  max: Number.isInteger(rawAuthMax) && rawAuthMax > 0 ? rawAuthMax : 25,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many attempts. Please wait a few minutes and try again.' }
@@ -72,19 +77,24 @@ const authLimiter = rateLimit({
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/signup', authLimiter);
 
-// Block unauthenticated or unauthorized access to management UI assets
+// Serve management UI strictly from private/ (outside public/) so static hosts
+// like Vercel and URL-encoding tricks cannot bypass role enforcement.
 function hasElevatedSession(req) {
   if (!req.session?.userId) return false;
   const user = db.prepare('SELECT role FROM users WHERE id = ?').get(req.session.userId);
   return Boolean(user && user.role === 'admin');
 }
 
-app.use((req, res, next) => {
-  const p = req.path.toLowerCase();
-  if ((p === '/admin.html' || p === '/js/admin.js') && !hasElevatedSession(req)) {
-    return res.status(404).send('Not found');
-  }
-  next();
+const privateDir = path.join(__dirname, 'private');
+app.get('/admin.html', (req, res) => {
+  if (!hasElevatedSession(req)) return res.status(404).send('Not found');
+  res.set('Cache-Control', 'no-store');
+  return res.sendFile(path.join(privateDir, 'admin.html'));
+});
+app.get('/js/admin.js', (req, res) => {
+  if (!hasElevatedSession(req)) return res.status(404).send('Not found');
+  res.set('Cache-Control', 'no-store');
+  return res.sendFile(path.join(privateDir, 'admin.js'));
 });
 
 app.use('/assets', express.static(path.join(__dirname, 'public', 'assets'), {
@@ -92,6 +102,17 @@ app.use('/assets', express.static(path.join(__dirname, 'public', 'assets'), {
   etag: true
 }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Health check for Railway / load balancers
+app.get('/api/health', (req, res) => {
+  try {
+    db.prepare('SELECT 1').get();
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(503).json({ ok: false });
+  }
+});
 
 // API routes
 app.use('/api/auth', require('./routes/auth'));
@@ -118,11 +139,15 @@ app.use((err, req, res, _next) => {
 });
 
 function start() {
-  const port = process.env.PORT || 3000;
-  const server = app.listen(port, () => console.log(`Open http://localhost:${port}`));
+  const port = Number(process.env.PORT) || 3000;
+  const host = process.env.HOST || '0.0.0.0';
+  const server = app.listen(port, host, () => console.log(`Open http://localhost:${port}`));
 
   const shutdown = () => {
     sessionStore.stopCleanup();
+    const forceTimer = setTimeout(() => process.exit(1), 10000);
+    forceTimer.unref();
+    server.closeIdleConnections?.();
     server.close(() => {
       try { db.close(); } catch { /* already closed */ }
       process.exit(0);

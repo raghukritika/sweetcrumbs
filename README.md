@@ -133,6 +133,7 @@ sweet-crumbs/
 | `SESSION_SECRET` | random per restart | Secret used to sign session cookies |
 | `DB_PATH` | `db/shop.db` | Override SQLite database path (used by automated tests) |
 | `AUTH_RATE_LIMIT_MAX` | `25` | Max login/signup requests per 15-minute window |
+| `TRUST_PROXY` | `1` in prod | Express `trust proxy` hop count (use `2` when behind Vercel rewrites → Railway) |
 
 ## Testing
 
@@ -145,8 +146,29 @@ sweet-crumbs/
 - Server-side price calculation (rejecting spoofed client prices) and duplicate-item quantity merging.
 - Order cancellation rules and restricted order/product operations.
 
-## Deploying to Production
+## Deploying to Production (Split: Vercel + Railway)
 
-- Set a strong `SESSION_SECRET` and run with `NODE_ENV=production`.
+Because SQLite requires a persistent disk, the app is split across two hosts while keeping cookies first-party via Vercel rewrites:
+
+1. **Backend on Railway (Node 24 + SQLite):**
+   - Deploy this repo on Railway (it auto-detects `railway.json` and `Dockerfile`, which uses `node:24-slim` and checks `/api/health`).
+   - Attach a **persistent Volume** mounted at `/data`.
+   - Set environment variables:
+     - `NODE_ENV=production`
+     - `SESSION_SECRET=<strong random string>`
+     - `DB_PATH=/data/shop.db`
+     - `TRUST_PROXY=2` (for requests arriving through Vercel → Railway)
+   - Generate a public domain on Railway (e.g. `https://your-app.up.railway.app`).
+
+2. **Frontend on Vercel (static `public/`):**
+   - Replace `REPLACE_WITH_YOUR_RAILWAY_DOMAIN.up.railway.app` in `vercel.json` with your Railway public domain and push to GitHub.
+   - Import the repo in Vercel and deploy (`vercel.json` serves `public/` with zero build step and proxies `/api/*`, `/admin.html`, and `/js/admin.js` to Railway).
+   - Admin UI files live in `private/` (outside `public/`) so Vercel can never expose them statically and Railway enforces admin role checks before serving them.
+
+### Single-host alternative (Railway only)
+
+Skip Vercel and point users directly at your Railway domain (with `TRUST_PROXY=1`). Express already serves `public/`, `private/` (gated), and `/api/*` from one service.
+
+### General notes
 - Serve behind HTTPS so session cookies are transmitted with the `Secure` flag.
-- Back up `db/shop.db` (and avoid committing it; it is listed in `.gitignore`).
+- Back up your SQLite database file (avoid committing local `db/shop.db`; it is listed in `.gitignore`).

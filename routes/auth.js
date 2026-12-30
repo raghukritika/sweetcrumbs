@@ -59,7 +59,11 @@ router.get('/me', (req, res) => {
 
 router.post('/logout', (req, res) => {
   req.session.destroy(() => {
-    res.clearCookie('sweetcrumbs.sid');
+    res.clearCookie('sweetcrumbs.sid', {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production'
+    });
     res.json({ ok: true });
   });
 });

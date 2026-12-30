@@ -212,9 +212,16 @@ describe('Sweet Crumbs API', () => {
   });
 
   it('enforces admin role and hides management UI assets from unauthorized visitors', async () => {
+    const health = await req('/api/health');
+    assert.equal(health.status, 200);
+    assert.deepEqual(health.data, { ok: true });
+
     assert.equal((await req('/admin.html')).status, 404);
+    assert.equal((await req('/%61dmin.html')).status, 404);
     assert.equal((await req('/js/admin.js')).status, 404);
+    assert.equal((await req('/js/%61dmin.js')).status, 404);
     assert.equal((await req('/admin.html', { cookie: userCookie })).status, 404);
+    assert.equal((await req('/%61dmin.html', { cookie: userCookie })).status, 404);
     assert.equal((await req('/js/admin.js', { cookie: userCookie })).status, 404);
     assert.equal((await req('/api/admin/orders', { cookie: userCookie })).status, 403);
 
@@ -227,8 +234,12 @@ describe('Sweet Crumbs API', () => {
 
     db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").run('admin@example.com');
 
-    assert.equal((await req('/admin.html', { cookie: adminCookie })).status, 200);
-    assert.equal((await req('/js/admin.js', { cookie: adminCookie })).status, 200);
+    const adminPage = await req('/admin.html', { cookie: adminCookie });
+    assert.equal(adminPage.status, 200);
+    assert.equal(adminPage.headers.get('cache-control'), 'no-store');
+    const adminJs = await req('/js/admin.js', { cookie: adminCookie });
+    assert.equal(adminJs.status, 200);
+    assert.equal(adminJs.headers.get('cache-control'), 'no-store');
     const meRes = await req('/api/auth/me', { cookie: adminCookie });
     assert.equal(meRes.data.manageUrl, 'admin.html');
 
